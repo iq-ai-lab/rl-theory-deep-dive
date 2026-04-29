@@ -40,9 +40,9 @@ $$\mathbb{P}\!\left( |\hat\mu_k(t) - \mu_k| > \sqrt{\frac{2 \log t}{N_k(t)}} \ri
 >
 > $$\sum_{t=1}^T \min(1, \|\phi_t\|^2_{V_{t-1}^{-1}}) \leq 2 \log\!\left( \frac{\det(V_T)}{\det(V_0)} \right)$$
 >
-> *을 통해 $\tilde O(d\sqrt{T})$ regret 을 도출하는 과정을 알고 쓰는 것은 다르다.*
+> *을 통해 `Õ(d·√T)` regret 을 도출하는 과정을 알고 쓰는 것은 다르다.*
 >
-> *LSVI-UCB (Jin 2020) 의 $\tilde O(\sqrt{d^3 H^3 T})$ regret 이 단순히 "linear MDP 도 풀린다" 가 아니라, 현대 RL 이론이 **finite-state tabular 를 넘어서 function approximation 의 provable efficiency 로 진입하는 milestone** 이라는 점을 알고 인용하는 것은 다르다.*
+> *LSVI-UCB (Jin 2020) 의 `Õ(√(d³·H³·T))` regret 이 단순히 "linear MDP 도 풀린다" 가 아니라, 현대 RL 이론이 **finite-state tabular 를 넘어서 function approximation 의 provable efficiency 로 진입하는 milestone** 이라는 점을 알고 인용하는 것은 다르다.*
 
 <br/>
 
