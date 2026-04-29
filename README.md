@@ -4,37 +4,45 @@
 
 ### UCB1 의 **regret bound**
 
-$$R_T \leq \sum_{k:\, \Delta_k > 0} \frac{8 \log T}{\Delta_k} + \left(1 + \frac{\pi^2}{3}\right) \sum_k \Delta_k$$
+$$R_T \leq \sum_{k : \Delta_k > 0} \frac{8 \log T}{\Delta_k} + \left(1 + \frac{\pi^2}{3}\right) \sum_k \Delta_k$$
 
 ### 를 **인용하는 것** 과,
 
 ### 이것이 **Hoeffding's inequality**
 
-$$\mathbb{P}\!\left( |\hat{\mu}_k(t) - \mu_k| > \sqrt{\tfrac{2 \log t}{N_k(t)}} \right) \leq \frac{2}{t^4}$$
+$$\mathbb{P}\!\left( |\hat\mu_k(t) - \mu_k| > \sqrt{\frac{2 \log t}{N_k(t)}} \right) \leq \frac{2}{t^4}$$
 
-### 와 **union bound** 만으로 한 줄씩 유도 가능하고, 이것이 Lai-Robbins (1985) 의 **lower bound** $\Omega(\sqrt{KT})$ 와 $\sqrt{\log T}$ factor 차이밖에 안 나는 **near-optimal** 임을 Auer (2002) 부터 Bubeck & Cesa-Bianchi (2012) 까지 한 줄씩 증명할 수 있는 것은 **다르다.**
+### 와 **union bound** 만으로 한 줄씩 유도 가능하고, 이것이 Lai–Robbins (1985) 의 **lower bound** $\Omega(\sqrt{KT})$ 와 $\sqrt{\log T}$ factor 차이밖에 안 나는 **near-optimal** 임을 Auer (2002) 부터 Bubeck & Cesa-Bianchi (2012) 까지 한 줄씩 증명할 수 있는 것은 **다르다.**
 
 <br/>
 
 > *Thompson Sampling 을 **이름으로 아는 것** 과,*
 >
-> $$\mathbb{E}[R_T] \leq \sqrt{\tfrac{1}{2}\, T\, \Gamma_T \log K}$$
+> $$\mathbb{E}[R_T] \leq \sqrt{\frac{1}{2} T \Gamma_T \log K}$$
 >
 > *이라는 Russo & Van Roy (2014) 의 **information-theoretic Bayesian regret** 이 posterior sampling 의 randomization 이 어떻게 자동 exploration 을 보장하는지 — **information ratio** $\Gamma_T$ 의 정의로부터 — 따라가는 것은 다르다.*
 >
-> *PAC-MDP 를 **듣는 것** 과, R-MAX (Brafman & Tennenholtz 2002) 가*
+> *PAC-MDP 를 **듣는 것** 과, R-MAX (Brafman & Tennenholtz 2002) 가 sample complexity*
 >
-> $$\tilde{O}\!\left(\frac{|S|^2 |A|}{\epsilon^3 (1-\gamma)^6}\right) \quad\text{samples 로}\quad \mathbb{P}(V^{\pi} \geq V^* - \epsilon) \geq 1 - \delta$$
+> $$\tilde O\!\left( \frac{|S|^2 |A|}{\epsilon^3 (1-\gamma)^6} \right)$$
 >
-> *를 **simulation lemma + optimism in face of uncertainty** 만으로 보장하는 증명을 Kakade (2003) 으로 따라가는 것은 다르다.*
+> *로 PAC 보장*
 >
-> *LinUCB / OFUL (Abbasi-Yadkori 2011) 의 **confidence ellipsoid** $\{\theta:\,\|\theta - \hat\theta_t\|_{V_t} \leq \beta_t\}$ 가 **elliptical potential lemma***
+> $$\mathbb{P}(V^\pi \geq V^\star - \epsilon) \geq 1 - \delta$$
 >
-> $$\sum_{t=1}^T \min(1, \|\phi_t\|^2_{V_{t-1}^{-1}}) \leq 2 \log\!\left( \tfrac{\det(V_T)}{\det(V_0)} \right)$$
+> *를 **simulation lemma + optimism in face of uncertainty** 만으로 달성하는 증명을 Kakade (2003) 으로 따라가는 것은 다르다.*
+>
+> *LinUCB / OFUL (Abbasi-Yadkori 2011) 의 **confidence ellipsoid***
+>
+> $$\{ \theta : \|\theta - \hat\theta_t\|_{V_t} \leq \beta_t \}$$
+>
+> *가 **elliptical potential lemma***
+>
+> $$\sum_{t=1}^T \min(1, \|\phi_t\|^2_{V_{t-1}^{-1}}) \leq 2 \log\!\left( \frac{\det(V_T)}{\det(V_0)} \right)$$
 >
 > *을 통해 $\tilde O(d\sqrt{T})$ regret 을 도출하는 과정을 알고 쓰는 것은 다르다.*
 >
-> *LSVI-UCB (Jin 2020) 의 $\tilde O(\sqrt{d^3 H^3 T})$ regret 이 단순히 "linear MDP 도 풀린다" 가 아니라, 현대 RL 이론이 finite-state tabular 를 넘어서 function approximation 의 **provable efficiency** 로 진입하는 milestone 이라는 점을 알고 인용하는 것은 다르다.*
+> *LSVI-UCB (Jin 2020) 의 $\tilde O(\sqrt{d^3 H^3 T})$ regret 이 단순히 "linear MDP 도 풀린다" 가 아니라, 현대 RL 이론이 **finite-state tabular 를 넘어서 function approximation 의 provable efficiency 로 진입하는 milestone** 이라는 점을 알고 인용하는 것은 다르다.*
 
 <br/>
 
