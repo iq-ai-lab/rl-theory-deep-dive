@@ -1,0 +1,212 @@
+# =============================================================================
+# RL Theory Deep Dive — .gitignore
+# =============================================================================
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Distribution / Packaging
+.Python
+build/
+dist/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+MANIFEST
+sdist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ── Jupyter Notebook ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# ── NumPy / SciPy cache ──────────────────────────────────────────────────────
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+
+# ── Bandit / MDP 시뮬레이션 산출물 ────────────────────────────────────────────
+# Bandit trial 결과 직렬화 (50~1000 trial × 알고리즘 × T=10^4~10^6)
+bandit_runs/
+mdp_runs/
+trial_results/
+*.bandit
+*.trial
+
+# Regret trajectory · 누적 regret 데이터
+regret_traces/
+regret_logs/
+cumulative_regrets/
+
+# ── Experiment outputs ───────────────────────────────────────────────────────
+# 생성된 시각화·regret curve·plot (각 챕터)
+# Ch1: Bandit formulation · ε-greedy regret · Lai-Robbins lower bound 비교
+# Ch2: UCB1 confidence interval evolution · KL-UCB · MOSS · regret curve log scale
+# Ch3: Thompson posterior trajectory · Beta-Bernoulli · Bayesian regret
+# Ch4: LinUCB confidence ellipsoid · OFUL · GP-UCB visualization
+# Ch5: R-MAX known/unknown state map · sample complexity 실증 curve
+# Ch6: UCRL2 confidence MDP · PSRL · LSVI-UCB regret
+# Ch7: Successive Elimination round 시각화 · LUCB · Top-two BAI
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pdf
+*.gif
+*.mp4
+
+# 훈련 결과 / 로그
+results/
+outputs/
+logs/
+runs/
+*.log
+*.csv
+*.tsv
+
+# ── 재현 실험 산출물 (논문별) ────────────────────────────────────────────────
+reproductions/auer2002_ucb1/*.pkl
+reproductions/garivier2011_klucb/*.pkl
+reproductions/audibert2009_ucbv/*.pkl
+reproductions/audibert2010_moss/*.pkl
+reproductions/thompson1933/*.pkl
+reproductions/agrawal2012_ts/*.pkl
+reproductions/russo2014_bayesian/*.pkl
+reproductions/russo2018_ids/*.pkl
+reproductions/abbasi2011_oful/*.pkl
+reproductions/li2010_linucb/*.pkl
+reproductions/srinivas2010_gpucb/*.pkl
+reproductions/brafman2002_rmax/*.pkl
+reproductions/kearns2002_e3/*.pkl
+reproductions/kakade2003_pacmdp/*.pkl
+reproductions/jaksch2010_ucrl2/*.pkl
+reproductions/osband2013_psrl/*.pkl
+reproductions/jin2020_lsviucb/*.pkl
+reproductions/evendar2002_succelim/*.pkl
+reproductions/kalyan2012_lucb/*.pkl
+reproductions/russo2020_toptwo/*.pkl
+
+# ── Hyperparameter sweeps ────────────────────────────────────────────────────
+# UCB confidence 계수 sweep · ε schedule · prior parameter sweep · m for R-MAX
+sweeps/
+optuna_studies/
+*.db
+*.sqlite
+*.sqlite3
+
+# ── 대규모 시뮬레이션 cache ──────────────────────────────────────────────────
+# 50~1000 trial × T=10^6 같은 대규모 실험의 mean·std cache
+sim_cache/
+monte_carlo_cache/
+batch_results/
+
+# ── IDE / Editor ─────────────────────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.code-workspace
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+
+# ── Documentation build ──────────────────────────────────────────────────────
+docs/_build/
+docs/generated/
+site/
+.mkdocs_cache/
+
+# ── LaTeX / 수식 PDF 빌드 ────────────────────────────────────────────────────
+# 일부 문서가 .tex 로 증명 수식 export 하는 경우 대비
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.out
+*.bbl
+*.blg
+*.dvi
+*.lof
+*.lot
+
+# ── Secrets / Credentials ────────────────────────────────────────────────────
+.env.local
+.env.*.local
+secrets.py
+credentials.json
+*.pem
+*.key
+
+# ── Compiled extensions / build artifacts ────────────────────────────────────
+*.ninja
+*.ninja_log
+*.ninja_deps
+
+# ── Miscellaneous ────────────────────────────────────────────────────────────
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+*.mo
+*.pot
+
+# data/ 디렉토리 (real-world bandit dataset 보존: MovieLens, Criteo 등)
+data/
+datasets/
+raw/
+processed/
+movielens/
+criteo/
+yahoo_today/
+!data/.gitkeep
